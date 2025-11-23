@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SocialExp - S'inscrire</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+        color: #1a1a1a;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        padding: 20px;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(30px);
+        }
+      }
+
+      .container {
+        max-width: 550px;
+        width: 100%;
+        position: relative;
+        z-index: 10;
+      }
+
+      .card {
+        background: white;
+        padding: 50px 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: slideUp 0.8s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .logo {
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #dc2626, #ea580c);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-align: center;
+        margin-bottom: 10px;
+        text-decoration: none;
+        display: block;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 40px;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #333;
+        font-size: 0.95rem;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 12px 14px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: all 0.3s;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #dc2626;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+      }
+
+      .form-group input::placeholder {
+        color: #999;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      .checkbox-group input {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+      }
+
+      .checkbox-group label {
+        margin: 0;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .checkbox-group a {
+        color: #dc2626;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .checkbox-group a:hover {
+        text-decoration: underline;
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #dc2626, #ea580c);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 6px 20px rgba(220, 38, 38, 0.3);
+        margin-top: 20px;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4);
+      }
+
+      .login-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.95rem;
+        color: #666;
+      }
+
+      .login-link a {
+        color: #dc2626;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .login-link a:hover {
+        text-decoration: underline;
+      }
+
+      .back-home {
+        position: absolute;
+        top: 30px;
+        left: 30px;
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s;
+        z-index: 10;
+      }
+
+      .back-home:hover {
+        transform: translateX(-5px);
+      }
+
+      @media (max-width: 768px) {
+        .card {
+          padding: 40px 25px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .back-home {
+          top: 15px;
+          left: 15px;
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-home">← Accueil</a>
+
+    <div class="container">
+      <div class="card">
+        <a href="index.html" class="logo">✨ SocialExp</a>
+        <p class="subtitle">Créez votre compte et découvrez les expériences</p>
+
+        <form id="signupForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">Prénom</label>
+              <input type="text" id="firstName" placeholder="Jean" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Nom</label>
+              <input type="text" id="lastName" placeholder="Dupont" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="votre@email.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Téléphone</label>
+            <input
+              type="tel"
+              id="phone"
+              placeholder="+216 XX XXX XXX"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="city">Ville</label>
+            <select id="city" required>
+              <option value="">Sélectionnez une ville</option>
+              <option value="Tunis">Tunis</option>
+              <option value="Bizerte">Bizerte</option>
+              <option value="Sfax">Sfax</option>
+              <option value="Sousse">Sousse</option>
+              <option value="Douz">Douz</option>
+              <option value="Sidi Bou Said">Sidi Bou Said</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="password">Mot de passe</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="confirmPassword">Confirmer</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms" required />
+            <label for="terms">
+              J'accepte les <a href="#">conditions d'utilisation</a>
+            </label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="newsletter" />
+            <label for="newsletter">
+              Recevoir les actualités et offres spéciales
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit">Créer mon compte</button>
+        </form>
+
+        <div class="login-link">
+          Vous avez déjà un compte ?
+          <a href="login.html">Se connecter</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("signupForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const password = document.getElementById("password").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+          if (password !== confirmPassword) {
+            alert("Les mots de passe ne correspondent pas !");
+            return;
+          }
+
+          // Simuler l'inscription
+          localStorage.setItem("isLoggedIn", "true");
+          localStorage.setItem("userRole", "user");
+          localStorage.setItem(
+            "userName",
+            document.getElementById("firstName").value
+          );
+
+          alert("Inscription réussie ! Redirection en cours...");
+          window.location.href = "profile.html";
+        });
+    </script>
+  </body>
+</html>

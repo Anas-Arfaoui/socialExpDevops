@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SocialExp - Accueil</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", "Segoe UI", sans-serif;
+        background: #f8f9fa;
+        color: #1a1a1a;
+      }
+
+      /* === HEADER === */
+      header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid #e0e0e0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .logo {
+        font-size: 2rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #dc2626, #ea580c);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      nav {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #1a1a1a;
+        font-weight: 600;
+        transition: color 0.3s;
+        cursor: pointer;
+      }
+
+      nav a:hover {
+        color: #dc2626;
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn-secondary {
+        padding: 10px 25px;
+        background: #f0f0f0;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s;
+        text-decoration: none;
+      }
+
+      .btn-secondary:hover {
+        background: #e0e0e0;
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #dc2626, #ea580c);
+        border: none;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        text-decoration: none;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+      }
+
+      /* === HERO SECTION === */
+      .hero {
+        background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
+        color: white;
+        padding: 120px 50px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(30px);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        font-weight: 900;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 1.5rem;
+        opacity: 0.95;
+        margin-bottom: 40px;
+        font-weight: 300;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .hero-buttons a,
+      .hero-buttons button {
+        padding: 15px 40px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .btn-white {
+        background: white;
+        color: #dc2626;
+      }
+
+      .btn-white:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-yellow {
+        background: #fbbf24;
+        color: #1a1a1a;
+      }
+
+      .btn-yellow:hover {
+        background: #f59e0b;
+        transform: translateY(-3px);
+      }
+
+      /* === STATS SECTION === */
+      .stats {
+        background: white;
+        padding: 60px 50px;
+      }
+
+      .stats-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        text-align: center;
+      }
+
+      .stat-card {
+        animation: slideUp 0.6s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .stat-number {
+        font-size: 3.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #dc2626, #ea580c);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        font-size: 1.2rem;
+        color: #666;
+        font-weight: 600;
+      }
+
+      /* === FEATURED EXPERIENCES === */
+      .featured {
+        padding: 80px 50px;
+        background: #f8f9fa;
+      }
+
+      .featured-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 50px;
+        color: #1a1a1a;
+      }
+
+      .experiences-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .experience-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease;
+        cursor: pointer;
+      }
+
+      .experience-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .exp-image {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+      }
+
+      .exp-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .experience-card:hover .exp-image img {
+        transform: scale(1.1);
+      }
+
+      .exp-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 8px 16px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        backdrop-filter: blur(10px);
+      }
+
+      .exp-content {
+        padding: 25px;
+      }
+
+      .exp-category {
+        display: inline-block;
+        padding: 6px 12px;
+        background: linear-gradient(135deg, #fde047, #fbbf24);
+        color: #92400e;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+      }
+
+      .exp-title {
+        font-size: 1.3rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: #1a1a1a;
+      }
+
+      .exp-description {
+        font-size: 0.95rem;
+        color: #666;
+        margin-bottom: 15px;
+        line-height: 1.6;
+      }
+
+      .exp-location {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #999;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+      }
+
+      .exp-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px solid #f0f0f0;
+      }
+
+      .exp-price {
+        font-weight: 900;
+        font-size: 1.4rem;
+        background: linear-gradient(135deg, #dc2626, #ea580c);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .exp-btn {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #dc2626, #ea580c);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s;
+      }
+
+      .exp-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+      }
+
+      .view-all {
+        text-align: center;
+      }
+
+      .view-all a {
+        display: inline-block;
+        padding: 15px 40px;
+        background: linear-gradient(135deg, #dc2626, #ea580c);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 700;
+        transition: all 0.3s;
+      }
+
+      .view-all a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+      }
+
+      /* === FOOTER === */
+      footer {
+        background: #1a1a1a;
+        color: white;
+        padding: 40px 50px;
+        text-align: center;
+      }
+
+      /* === RESPONSIVE === */
+      @media (max-width: 768px) {
+        header {
+          padding: 15px 20px;
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .hero {
+          padding: 60px 20px;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.2rem;
+        }
+
+        .featured,
+        .stats {
+          padding: 40px 20px;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .experiences-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <a href="index.html" class="logo">✨ SocialExp</a>
+      <nav>
+        <a href="experiences.html">Expériences</a>
+        <a href="about.html">À propos</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-buttons">
+        <a href="login.html" class="btn-secondary">Se connecter</a>
+        <a href="signup.html" class="btn-primary">S'inscrire</a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>SocialExp</h1>
+        <p>Vivez des expériences uniques en Tunisie 🇹🇳</p>
+        <div class="hero-buttons">
+          <a href="experiences.html" class="btn-yellow">Découvrir</a>
+          <a href="signup.html" class="btn-white">S'inscrire</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats">
+      <div class="stats-content">
+        <div class="stat-card">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Expériences</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">Participants</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4.8★</div>
+          <div class="stat-label">Note moyenne</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED EXPERIENCES -->
+    <section class="featured">
+      <div class="featured-content">
+        <h2 class="section-title">Expériences populaires</h2>
+        <div class="experiences-grid">
+          <div class="experience-card">
+            <div class="exp-image">
+              <img
+                src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e"
+                alt="Photo"
+              />
+              <div class="exp-badge">⭐ 4.9</div>
+            </div>
+            <div class="exp-content">
+              <div class="exp-category">Fun</div>
+              <h3 class="exp-title">Atelier Photo Créatif</h3>
+              <p class="exp-description">
+                Améliore ta créativité dans un shooting amusant.
+              </p>
+              <div class="exp-location">📍 Tunis Centre</div>
+              <div class="exp-footer">
+                <span class="exp-price">35 DT</span>
+                <a href="detail.html?id=1" class="exp-btn">Voir plus</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-card">
+            <div class="exp-image">
+              <img
+                src="https://images.unsplash.com/photo-1517841905240-472988babdf9"
+                alt="Randonnée"
+              />
+              <div class="exp-badge">⭐ 4.8</div>
+            </div>
+            <div class="exp-content">
+              <div class="exp-category">Aventure</div>
+              <h3 class="exp-title">Randonnée à Ichkeul</h3>
+              <p class="exp-description">
+                Une sortie nature pour respirer et découvrir.
+              </p>
+              <div class="exp-location">📍 Bizerte</div>
+              <div class="exp-footer">
+                <span class="exp-price">20 DT</span>
+                <a href="detail.html?id=2" class="exp-btn">Voir plus</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-card">
+            <div class="exp-image">
+              <img
+                src="https://images.unsplash.com/photo-1603228257325-f4f4c8f11161"
+                alt="Couscous"
+              />
+              <div class="exp-badge">⭐ 5.0</div>
+            </div>
+            <div class="exp-content">
+              <div class="exp-category">Gastronomie</div>
+              <h3 class="exp-title">Atelier Couscous</h3>
+              <p class="exp-description">
+                Prépare un couscous tunisien traditionnel.
+              </p>
+              <div class="exp-location">📍 Medina Tunis</div>
+              <div class="exp-footer">
+                <span class="exp-price">35 DT</span>
+                <a href="detail.html?id=3" class="exp-btn">Voir plus</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="view-all">
+          <a href="experiences.html">Voir toutes les expériences →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>&copy; 2024 SocialExp - Vivez des expériences uniques en Tunisie</p>
+    </footer>
+  </body>
+</html>
